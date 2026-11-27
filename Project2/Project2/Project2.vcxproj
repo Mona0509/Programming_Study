@@ -18,6 +18,39 @@
       <Platform>x64</Platform>
     </ProjectConfiguration>
   </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="..\directX\command_allocator.cpp" />
+    <ClCompile Include="..\directX\command_list.cpp" />
+    <ClCompile Include="..\directX\command_queue.cpp" />
+    <ClCompile Include="..\directX\descriptor_heap.cpp" />
+    <ClCompile Include="..\directX\device.cpp" />
+    <ClCompile Include="..\directX\DXGI.cpp" />
+    <ClCompile Include="..\directX\fence.cpp" />
+    <ClCompile Include="..\directX\pipline_state_object.cpp" />
+    <ClCompile Include="..\directX\render_target.cpp" />
+    <ClCompile Include="..\directX\root_signature.cpp" />
+    <ClCompile Include="..\directX\shader.cpp" />
+    <ClCompile Include="..\directX\swap_chain.cpp" />
+    <ClCompile Include="..\draw_resource\TrianlePolygon.cpp" />
+    <ClCompile Include="..\entry\entry.cpp" />
+    <ClCompile Include="..\window\window.cpp" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="..\directX\command_allocator.h" />
+    <ClInclude Include="..\directX\command_list.h" />
+    <ClInclude Include="..\directX\command_queue.h" />
+    <ClInclude Include="..\directX\descriptor_heap.h" />
+    <ClInclude Include="..\directX\device.h" />
+    <ClInclude Include="..\directX\DXGI.h" />
+    <ClInclude Include="..\directX\fence.h" />
+    <ClInclude Include="..\directX\pipline_state_object.h" />
+    <ClInclude Include="..\directX\render_target.h" />
+    <ClInclude Include="..\directX\root_signature.h" />
+    <ClInclude Include="..\directX\shader.h" />
+    <ClInclude Include="..\directX\swap_chain.h" />
+    <ClInclude Include="..\draw_resource\TrianlePolygon.h" />
+    <ClInclude Include="..\window\window.h" />
+  </ItemGroup>
   <PropertyGroup Label="Globals">
     <VCProjectVersion>17.0</VCProjectVersion>
     <Keyword>Win32Proj</Keyword>
@@ -124,25 +157,6 @@
       <GenerateDebugInformation>true</GenerateDebugInformation>
     </Link>
   </ItemDefinitionGroup>
-  <ItemGroup>
-    <ClCompile Include="CommandAlloSystem.cpp" />
-    <ClCompile Include="CommandListSystem.cpp" />
-    <ClCompile Include="DescHeapSystem.cpp" />
-    <ClCompile Include="FactoryObject.cpp" />
-    <ClCompile Include="FenceSystem.cpp" />
-    <ClCompile Include="main.cpp" />
-    <ClCompile Include="RenderTgtSystem.cpp" />
-    <ClCompile Include="TrianlePolygon.cpp" />
-  </ItemGroup>
-  <ItemGroup>
-    <ClInclude Include="CommandAlloSystem.h" />
-    <ClInclude Include="CommandListSystem.h" />
-    <ClInclude Include="DescHeapSystem.h" />
-    <ClInclude Include="FactoryObject.h" />
-    <ClInclude Include="FenceSystem.h" />
-    <ClInclude Include="RenderTgtSystem.h" />
-    <ClInclude Include="TrianlePolygon.h" />
-  </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">
   </ImportGroup>

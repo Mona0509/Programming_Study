@@ -1,66 +1,108 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <ItemGroup>
-    <Filter Include="ソース ファイル">
-      <UniqueIdentifier>{4FC737F1-C7A5-4376-A066-2A32D752A2FF}</UniqueIdentifier>
-      <Extensions>cpp;c;cc;cxx;c++;cppm;ixx;def;odl;idl;hpj;bat;asm;asmx</Extensions>
+    <Filter Include="draw_resource">
+      <UniqueIdentifier>{2f3da3c9-46b8-41dc-a166-7b839431ce83}</UniqueIdentifier>
     </Filter>
-    <Filter Include="ヘッダー ファイル">
-      <UniqueIdentifier>{93995380-89BD-4b04-88EB-625FBE52EBFB}</UniqueIdentifier>
-      <Extensions>h;hh;hpp;hxx;h++;hm;inl;inc;ipp;xsd</Extensions>
+    <Filter Include="entry">
+      <UniqueIdentifier>{4fdc1640-eba9-408e-b848-903cef4149ab}</UniqueIdentifier>
     </Filter>
-    <Filter Include="リソース ファイル">
-      <UniqueIdentifier>{67DA6AB6-F800-4c08-8B7A-83BB121AAD01}</UniqueIdentifier>
-      <Extensions>rc;ico;cur;bmp;dlg;rc2;rct;bin;rgs;gif;jpg;jpeg;jpe;resx;tiff;tif;png;wav;mfcribbon-ms</Extensions>
+    <Filter Include="window">
+      <UniqueIdentifier>{aeb65765-da07-40e3-abe9-9cb94e83f823}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="directx">
+      <UniqueIdentifier>{256ce0f1-8d03-4396-b796-a8d9df22eb9e}</UniqueIdentifier>
     </Filter>
   </ItemGroup>
   <ItemGroup>
-    <ClCompile Include="main.cpp">
-      <Filter>ソース ファイル</Filter>
+    <ClCompile Include="..\directX\root_signature.cpp">
+      <Filter>directx</Filter>
     </ClCompile>
-    <ClCompile Include="FactoryObject.cpp">
-      <Filter>ソース ファイル</Filter>
+    <ClCompile Include="..\directX\shader.cpp">
+      <Filter>directx</Filter>
     </ClCompile>
-    <ClCompile Include="DescHeapSystem.cpp">
-      <Filter>ソース ファイル</Filter>
+    <ClCompile Include="..\directX\swap_chain.cpp">
+      <Filter>directx</Filter>
     </ClCompile>
-    <ClCompile Include="RenderTgtSystem.cpp">
-      <Filter>ソース ファイル</Filter>
+    <ClCompile Include="..\directX\command_allocator.cpp">
+      <Filter>directx</Filter>
     </ClCompile>
-    <ClCompile Include="CommandAlloSystem.cpp">
-      <Filter>ソース ファイル</Filter>
+    <ClCompile Include="..\directX\command_list.cpp">
+      <Filter>directx</Filter>
     </ClCompile>
-    <ClCompile Include="CommandListSystem.cpp">
-      <Filter>ソース ファイル</Filter>
+    <ClCompile Include="..\directX\command_queue.cpp">
+      <Filter>directx</Filter>
     </ClCompile>
-    <ClCompile Include="FenceSystem.cpp">
-      <Filter>ソース ファイル</Filter>
+    <ClCompile Include="..\directX\descriptor_heap.cpp">
+      <Filter>directx</Filter>
     </ClCompile>
-    <ClCompile Include="TrianlePolygon.cpp">
-      <Filter>ソース ファイル</Filter>
+    <ClCompile Include="..\directX\device.cpp">
+      <Filter>directx</Filter>
+    </ClCompile>
+    <ClCompile Include="..\directX\DXGI.cpp">
+      <Filter>directx</Filter>
+    </ClCompile>
+    <ClCompile Include="..\directX\fence.cpp">
+      <Filter>directx</Filter>
+    </ClCompile>
+    <ClCompile Include="..\directX\pipline_state_object.cpp">
+      <Filter>directx</Filter>
+    </ClCompile>
+    <ClCompile Include="..\directX\render_target.cpp">
+      <Filter>directx</Filter>
+    </ClCompile>
+    <ClCompile Include="..\draw_resource\TrianlePolygon.cpp">
+      <Filter>draw_resource</Filter>
+    </ClCompile>
+    <ClCompile Include="..\entry\entry.cpp">
+      <Filter>entry</Filter>
+    </ClCompile>
+    <ClCompile Include="..\window\window.cpp">
+      <Filter>window</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
-    <ClInclude Include="FactoryObject.h">
-      <Filter>ヘッダー ファイル</Filter>
+    <ClInclude Include="..\directX\root_signature.h">
+      <Filter>directx</Filter>
     </ClInclude>
-    <ClInclude Include="DescHeapSystem.h">
-      <Filter>ヘッダー ファイル</Filter>
+    <ClInclude Include="..\directX\shader.h">
+      <Filter>directx</Filter>
     </ClInclude>
-    <ClInclude Include="RenderTgtSystem.h">
-      <Filter>ヘッダー ファイル</Filter>
+    <ClInclude Include="..\directX\swap_chain.h">
+      <Filter>directx</Filter>
     </ClInclude>
-    <ClInclude Include="CommandAlloSystem.h">
-      <Filter>ヘッダー ファイル</Filter>
+    <ClInclude Include="..\directX\command_allocator.h">
+      <Filter>directx</Filter>
     </ClInclude>
-    <ClInclude Include="CommandListSystem.h">
-      <Filter>ヘッダー ファイル</Filter>
+    <ClInclude Include="..\directX\command_list.h">
+      <Filter>directx</Filter>
     </ClInclude>
-    <ClInclude Include="FenceSystem.h">
-      <Filter>ヘッダー ファイル</Filter>
+    <ClInclude Include="..\directX\command_queue.h">
+      <Filter>directx</Filter>
     </ClInclude>
-    <ClInclude Include="TrianlePolygon.h">
-      <Filter>ヘッダー ファイル</Filter>
+    <ClInclude Include="..\directX\descriptor_heap.h">
+      <Filter>directx</Filter>
+    </ClInclude>
+    <ClInclude Include="..\directX\device.h">
+      <Filter>directx</Filter>
+    </ClInclude>
+    <ClInclude Include="..\directX\DXGI.h">
+      <Filter>directx</Filter>
+    </ClInclude>
+    <ClInclude Include="..\directX\fence.h">
+      <Filter>directx</Filter>
+    </ClInclude>
+    <ClInclude Include="..\directX\pipline_state_object.h">
+      <Filter>directx</Filter>
+    </ClInclude>
+    <ClInclude Include="..\directX\render_target.h">
+      <Filter>directx</Filter>
+    </ClInclude>
+    <ClInclude Include="..\draw_resource\TrianlePolygon.h">
+      <Filter>draw_resource</Filter>
+    </ClInclude>
+    <ClInclude Include="..\window\window.h">
+      <Filter>window</Filter>
     </ClInclude>
   </ItemGroup>
 </Project>

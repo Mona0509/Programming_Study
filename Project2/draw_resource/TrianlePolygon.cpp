@@ -11,27 +11,27 @@ namespace {
 }
 
 TrianlePolygon::~TrianlePolygon() {
-	if (vertexBuffer_) {
-		vertexBuffer_-> Release();
-		vertexBuffer_ = nullptr;
+	if (_vertexBuffer) {
+		_vertexBuffer-> Release();
+		_vertexBuffer = nullptr;
 	}
-	if (indexBuffer_) {
-		indexBuffer_-> Release();
-		indexBuffer_ = nullptr;
+	if (_indexBuffer) {
+		_indexBuffer-> Release();
+		_indexBuffer = nullptr;
 	}
 }
 
-bool TrianlePolygon::Create(const  ComPtr<ID3D12Device> device) noexcept {
-	if (!CreateVertexBuffer(device)) {
+bool TrianlePolygon::create(const Device& device) noexcept {
+	if (!createVertexBuffer(device)) {
 		return false;
 	}
-	if (!CreateIndexBuffer(device)) {
+	if (!createIndexBuffer(device)) {
 		return false;
 	}
 	return true;
 }
 
-bool TrianlePolygon::CreateVertexBuffer(const ComPtr<ID3D12Device> device) {
+bool TrianlePolygon::createVertexBuffer(const Device& device) noexcept{
 	Vertex triangleVertices[] = {
 		{{0.0f,0.5f,0.0f},{1.0f,0.0f,0.0f,1.0}},
 		{{0.5f,-0.5f,0.0f},{0.0f,1.0f,0.0f,1.0}},
@@ -61,13 +61,13 @@ bool TrianlePolygon::CreateVertexBuffer(const ComPtr<ID3D12Device> device) {
 	resourceDesc.Layout = D3D12_TEXTURE_LAYOUT_ROW_MAJOR;
 	resourceDesc.Flags = D3D12_RESOURCE_FLAG_NONE;
 
-	auto res = device.Get()->CreateCommittedResource(
+	auto res = device.get()->CreateCommittedResource(
 		&heapProperty,
 		D3D12_HEAP_FLAG_NONE,
 		&resourceDesc,
 		D3D12_RESOURCE_STATE_GENERIC_READ,
 		nullptr,
-		IID_PPV_ARGS(&vertexBuffer_));
+		IID_PPV_ARGS(&_vertexBuffer));
 	if (FAILED(res)) {
 		assert(false && "頂点バッファの作成に失敗");
 		return false;
@@ -75,7 +75,7 @@ bool TrianlePolygon::CreateVertexBuffer(const ComPtr<ID3D12Device> device) {
 
 	Vertex* data{};
 
-	res = vertexBuffer_->Map(0, nullptr, reinterpret_cast<void**>(&data));
+	res = _vertexBuffer->Map(0, nullptr, reinterpret_cast<void**>(&data));
 	if (FAILED(res)) {
 		assert(false && "頂点バッファのマップに失敗");
 		return false;
@@ -83,16 +83,16 @@ bool TrianlePolygon::CreateVertexBuffer(const ComPtr<ID3D12Device> device) {
 
 	memcpy_s(data, vertexBufferSize, triangleVertices, vertexBufferSize);
 
-	vertexBuffer_->Unmap(0, nullptr);
+	_vertexBuffer->Unmap(0, nullptr);
 
-	vertexBufferView_.BufferLocation = vertexBuffer_->GetGPUVirtualAddress();
-	vertexBufferView_.SizeInBytes = vertexBufferSize;
-	vertexBufferView_.StrideInBytes = sizeof(Vertex);
+	_vertexBufferView.BufferLocation = _vertexBuffer->GetGPUVirtualAddress();
+	_vertexBufferView.SizeInBytes = vertexBufferSize;
+	_vertexBufferView.StrideInBytes = sizeof(Vertex);
 
 	return true;
 }
 
-bool TrianlePolygon::CreateIndexBuffer(const ComPtr<ID3D12Device> device) {
+bool TrianlePolygon::createIndexBuffer(const Device& device) noexcept {
 	uint16_t triangleIndices[] = {
 		0,1,2
 	};
@@ -119,36 +119,36 @@ bool TrianlePolygon::CreateIndexBuffer(const ComPtr<ID3D12Device> device) {
 	resourceDesc.Layout = D3D12_TEXTURE_LAYOUT_ROW_MAJOR;
 	resourceDesc.Flags = D3D12_RESOURCE_FLAG_NONE;
 
-	auto res = device.Get()->CreateCommittedResource(
+	auto res = device.get()->CreateCommittedResource(
 		&heapProperty,
 		D3D12_HEAP_FLAG_NONE,
 		&resourceDesc,
 		D3D12_RESOURCE_STATE_GENERIC_READ,
 		nullptr,
-		IID_PPV_ARGS(&indexBuffer_));
+		IID_PPV_ARGS(&_indexBuffer));
 	if (FAILED(res)) {
 		assert(false && "インデックスバッファの作成に失敗");
 		return false;
 		}
 
 	uint16_t* data{};
-	res = indexBuffer_->Map(0, nullptr, reinterpret_cast<void**>(&data));
+	res = _indexBuffer->Map(0, nullptr, reinterpret_cast<void**>(&data));
 	if (FAILED(res)) {
 		assert(false && "インデックスバッファのマップに失敗");
 		return false;
 	}
 	memcpy_s(data, indexBufferSize, triangleIndices, indexBufferSize);
-	indexBuffer_->Unmap(0, nullptr);
-	indexBufferVies_.BufferLocation = indexBuffer_->GetGPUVirtualAddress();
-	indexBufferVies_.SizeInBytes = indexBufferSize;
-	indexBufferVies_.Format = DXGI_FORMAT_R16_UINT;
+	_indexBuffer->Unmap(0, nullptr);
+	_indexBufferVies.BufferLocation = _indexBuffer->GetGPUVirtualAddress();
+	_indexBufferVies.SizeInBytes = indexBufferSize;
+	_indexBufferVies.Format = DXGI_FORMAT_R16_UINT;
 
 	return true;
 }
 
-void TrianlePolygon::Draw(const ComPtr<ID3D12GraphicsCommandList> commandList)noexcept {
-	commandList.Get()->IASetVertexBuffers(0, 1, &vertexBufferView_);
-	commandList.Get()->IASetIndexBuffer(&indexBufferVies_);
-	commandList.Get()->IASetPrimitiveTopology(D3D_PRIMITIVE_TOPOLOGY_TRIANGLELIST);
-	commandList.Get()->DrawIndexedInstanced(3,1,0,0,0);
+void TrianlePolygon::draw(const CommandList& commandList)noexcept {
+	commandList.get()->IASetVertexBuffers(0, 1, &_vertexBufferView);
+	commandList.get()->IASetIndexBuffer(&_indexBufferVies);
+	commandList.get()->IASetPrimitiveTopology(D3D_PRIMITIVE_TOPOLOGY_TRIANGLELIST);
+	commandList.get()->DrawIndexedInstanced(3,1,0,0,0);
 }
