@@ -27,7 +27,7 @@ DXGI::~DXGI() {
     {
         UINT createFactoryFlags = 0;
 #if  _DEBUG
-        createFactoryFlags | ~DXGI_CREATE_FACTORY_DEBUG;
+        createFactoryFlags |= ~DXGI_CREATE_FACTORY_DEBUG;
 
 #endif
         const auto hr = CreateDXGIFactory2(createFactoryFlags, IID_PPV_ARGS(&_dxgiFactory));
@@ -36,6 +36,7 @@ DXGI::~DXGI() {
             return false;
         }
 
+        // アダプタの取得
         {
             auto select = 0;
             IDXGIAdapter1* dxgiAdapter{};

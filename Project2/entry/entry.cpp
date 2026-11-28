@@ -110,7 +110,6 @@ public:
 			}
 
 			_commandAllocatorInstance[backBufferIndex].reset();
-
 			_commandListInstance.reset(_commandAllocatorInstance[backBufferIndex]);
 
 			auto pToRT = resourceBarrier(_renderTargerInstance.get(backBufferIndex), D3D12_RESOURCE_STATE_PRESENT, D3D12_RESOURCE_STATE_RENDER_TARGET);
@@ -194,7 +193,12 @@ private:
 };
 
 
-int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLine, int nCmdShow) {
+int WINAPI WinMain(
+	HINSTANCE hInstance, 
+	HINSTANCE hPrevInstance, 
+	LPSTR lpCmdLine, 
+	int nCmdShow
+) {
 	Application app;
 
 	if (!app.initialize(hInstance)) {
